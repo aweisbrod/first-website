@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Me</title>
 </head>
+<style>
+    body { font-family: Arial, sans-serif; }
+    .bar { fill: steelblue; }
+    .bar:hover { fill: darkorange; }
+    .axis path, .axis line { stroke: #777; }
+    .label { fill: white; font-size: 12px; text-anchor: middle; }
+  </style>
 <body>
     <main>
     <h1>Amanda Weisbrod</h1>
@@ -24,6 +31,36 @@
     <h2>My Favorite Website</h2>
     <a href="https://www.amandaweisbrod.com">amandaweisbrod.com</a>
     <p><img src="440956990_7780326011978742_8770995178984512729_n.jpg" alt="Amanda Weisbrod Logo" /></p>
+  <svg id="chart" width="600" height="360"></svg>
+
+  <script>
+    const data = [
+      { name: "A", value: 1 },
+      { name: "B", value: 5 },
+      { name: "C", value: 8 },
+      { name: "D", value: 10 }
+    ];
+
+    const svg = d3.select("#chart");
+    const margin = { top: 20, right: 20, bottom: 40, left: 40 };
+    const width = +svg.attr("width") - margin.left - margin.right;
+    const height = +svg.attr("height") - margin.top - margin.bottom;
+
+    const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+    const x = d3.scaleBand()
+      .domain(data.map(d => d.name))
+      .range([0, width])
+      .padding(0.2);
+
+    const y = d3.scaleLinear()
+      .domain([0, d3.max(data, d => d.value)]).nice()
+      .range([height, 0]);
+
+    // X axis
+    g.append("g")
+    </script>
+
 </main>
 <footer>
     <p>Copyright 2026 Amanda Weisbrod</p>
